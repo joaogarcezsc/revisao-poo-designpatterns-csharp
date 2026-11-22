@@ -23,19 +23,22 @@ namespace TreinoPOO
             }
         }
 
-        public void Sacar(decimal valor)
+        public bool Sacar(decimal valor)
         {
             if( valor > 0 && valor <= saldo)
             {
                 saldo -= valor;
+                return true;
             }
             else if(valor <= 0)
             {
                 Console.WriteLine("Por favor insira um valor válido !");
+                return false;
             }
             else
             {
                 Console.WriteLine("Saldo Insuficiente !");
+                return false;
             }
         }
     }

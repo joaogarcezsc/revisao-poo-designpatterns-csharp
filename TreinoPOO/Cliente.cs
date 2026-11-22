@@ -10,8 +10,6 @@ namespace TreinoPOO
     {
         public string Nome { get; set; }
 
-        public string CPF { get; set; }
-
         public ContaBancaria Conta { get; set; }
 
         public void ConsultarSaldo()
@@ -19,6 +17,9 @@ namespace TreinoPOO
             Console.WriteLine($"Saldo: {Conta.Saldo}");
         }
 
-
+        public void Transferir(decimal valor, Cliente destino, TransferenciaContexto contexto)
+        {
+            contexto.ExecutarTransferencia(valor, this, destino);
+        }
     }
 }

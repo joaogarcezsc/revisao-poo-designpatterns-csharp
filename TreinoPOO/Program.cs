@@ -1,14 +1,19 @@
 ﻿using TreinoPOO;
 
 Cliente joao = new Cliente();
-
-joao.Nome = "João";
-joao.CPF = "12345678900";
+Cliente carlos = new Cliente();
 
 joao.Conta = new ContaBancaria();
+carlos.Conta = new ContaBancaria();
 
-joao.Conta.Depositar(1000);
-joao.Conta.Sacar(250);
+joao.Nome = "João";
+carlos.Nome = "Carlos";
 
-Console.WriteLine($"Cliente: {joao.Nome}");
-Console.WriteLine($"Saldo: {joao.Conta.Saldo}");
+joao.Conta.Depositar(100);
+carlos.Conta.Depositar(100);
+
+TransferenciaContexto contextoPix = new TransferenciaContexto(new TransferenciaPix());
+
+joao.Transferir(50, carlos, contextoPix);
+
+Console.ReadKey();
